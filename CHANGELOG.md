@@ -8,7 +8,11 @@
   18 columns, no missing values, and the documented kMc / kMt / speed grids.
 - `propsense.split`: train/test split by (kMc, kMt) decay pair, with a fixed
   lattice of held-out pairs and a seeded random option; overlap check.
-- `scripts/check_split.py`: prints the data and split summary and writes the
-  held-out pairs to `outputs/test_pairs.csv`.
-- Tests for the loader and split integrity (synthetic data; real-data check
+- `propsense.features`: channel selection (drops constant and duplicate
+  channels) and 3-point rolling mean, std and trend over ship speed per pair.
+- `propsense.models`: z-score anomaly baseline (healthy reference from training
+  rows) and ridge pipeline with grouped CV for alpha.
+- `scripts/run_all.py`: one command for the metrics table (group-bootstrap CI
+  and repeated seeded splits), figure and failure analysis.
+- Tests for the loader, split integrity, indicators and train-only fitting (synthetic data; real-data check
   runs when `PROPSENSE_DATA` is set).

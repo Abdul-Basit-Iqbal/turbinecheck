@@ -8,8 +8,7 @@ propulsion-plant (CODLAG) measurements and predicts the gas-turbine compressor
 and turbine decay coefficients (kMc, kMt) from them. It is a reproducible
 benchmark study of an open method, not a product.
 
-Status: **work in progress (v0.1.0 not yet released).** Day 1 covers the
-loader and the decay-pair split.
+Status: **work in progress (v0.1.0 not yet released).**
 
 ## Data
 
@@ -38,7 +37,7 @@ DOI: 10.1177/1475090214540874.
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[test]"
 pytest                                   # real-data check runs only if PROPSENSE_DATA is set
-python scripts/check_split.py --data data/data.txt
+python scripts/run_all.py --data data/data.txt   # writes outputs/
 ```
 
 ## Licence

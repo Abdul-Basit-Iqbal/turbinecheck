@@ -34,8 +34,42 @@ computed over the 9 rows of each decay pair sorted by speed. This is a
 window over operating points, not a physical time window; it is a
 simplification.
 
+## Features and standardisation
+Channels constant in training data (T1, P1) and exact duplicates (Tp = Ts) are
+dropped, decided on training rows only. Features: lp, v, the 11 remaining
+channels and their 3 indicators (46 in all). A StandardScaler inside the model
+pipeline is fitted on training rows only.
+
+## Baseline
+Z-score anomaly flag. Per-speed mean and standard deviation of each channel are
+fitted on a healthy reference taken from training rows only (decay pairs with
+kMc >= 0.995 and kMt >= 0.9975, 126 rows). A row is flagged when any channel's
+|z| exceeds 3. Its max |z| is used as an anomaly score.
+A variant fitted on all training rows was tried and ranked degraded rows no
+better than chance (AUROC about 0.49), because all decay states are then
+"normal"; the healthy reference is the conventional choice.
+
+## Model
+Ridge regression (scaler + ridge pipeline) predicting kMc and kMt together.
+Alpha is chosen by 5-fold grouped cross-validation on training pairs (folds
+never split a decay pair), over 1e-6 to 1e3.
+
+## Evaluation
+Regression: MAE, RMSE, R^2 per target, against a reference that predicts the
+training mean. Detection: "degraded" = kMc < 0.975 or kMt < 0.9875 (past the
+midpoint of either range); AUROC of the baseline's max |z| and of the ridge
+model's predicted decay. Uncertainty: 95% group bootstrap over held-out pairs
+(1,000 resamples), plus 10 seeded random 20% pair splits.
+
 ## Limitations
 - Simulated data only; no claim about operational vessels.
+- The simulator output is smooth and noise-free, which makes the regression
+  much easier than it would be on measured data. High R^2 here says nothing
+  about performance with real sensor noise, drift or faults.
+- Test pairs lie inside the training grid (interpolation). Performance on
+  decay beyond kMc 0.95 or kMt 0.975 is not tested.
+- Indicators need the full 3 to 27 knot sweep for each decay state, which an
+  operating vessel would not provide in one go.
 
 ## Parking list
 (New ideas go here, not into the code.)
