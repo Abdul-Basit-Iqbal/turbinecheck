@@ -1,0 +1,19 @@
+# Dataset: never commit (licence question open; see README)
+data/
+data.txt
+*.txt.gz
+# Corrupt / system files from the original download
+_Features.txt
+_README.txt
+.DS_Store
+download
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+# Outputs
+outputs/

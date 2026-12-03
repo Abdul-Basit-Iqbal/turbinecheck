@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "propsense"
+version = "0.1.0.dev0"
+description = "Condition indicators and decay-coefficient regression on the simulated UCI naval propulsion (CODLAG) benchmark."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Abdul Basit Iqbal" }]
+# Licence intentionally not set yet: open decision (kickoff brief section 10).
+dependencies = [
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scikit-learn==1.9.1",
+    "matplotlib==3.11.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

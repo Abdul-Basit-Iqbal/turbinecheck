@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use PropSense, please cite it as below. Please also cite the dataset authors (see references)."
+title: "PropSense"
+type: software
+authors:
+  - family-names: Iqbal
+    given-names: Abdul Basit
+version: 0.1.0.dev0
+# doi: to be added after the Zenodo release
+# license: to be decided
+references:
+  - type: article
+    title: "Machine Learning Approaches for Improving Condition-Based Maintenance of Naval Propulsion Plants"
+    authors:
+      - family-names: Coraddu
+        given-names: A.
+      - family-names: Oneto
+        given-names: L.
+      - family-names: Ghio
+        given-names: A.
+      - family-names: Savio
+        given-names: S.
+      - family-names: Anguita
+        given-names: D.
+      - family-names: Figari
+        given-names: M.
+    journal: "Journal of Engineering for the Maritime Environment"
+    year: 2014
+    doi: 10.1177/1475090214540874
