@@ -5,7 +5,8 @@ type: software
 authors:
   - family-names: Iqbal
     given-names: Abdul Basit
-version: 0.1.0.dev0
+version: 0.1.0
+date-released: 2026-12-03
 # doi: to be added after the Zenodo release
 # license: to be decided
 references:

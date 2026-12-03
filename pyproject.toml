@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "propsense"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Condition indicators and decay-coefficient regression on the simulated UCI naval propulsion (CODLAG) benchmark."
 readme = "README.md"
 requires-python = ">=3.11"

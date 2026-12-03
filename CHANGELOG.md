@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.0] - 2026-12-03
+
+First release. Simulated benchmark data only.
 
 ### Added
 - Project skeleton (pyproject with pinned dependencies, `src/propsense`, tests).
@@ -16,3 +18,7 @@
   and repeated seeded splits), figure and failure analysis.
 - Tests for the loader, split integrity, indicators and train-only fitting (synthetic data; real-data check
   runs when `PROPSENSE_DATA` is set).
+
+### Results (lattice test set, simulated data)
+- Ridge MAE 0.00044 (kMc), 0.00029 (kMt); R² 0.998, 0.997.
+- Detection AUROC: ridge 1.000, z-score baseline 0.808.

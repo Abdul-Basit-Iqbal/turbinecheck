@@ -5,4 +5,4 @@ All data used by this package is simulated. Nothing here is measured on,
 or validated against, a real vessel.
 """
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
