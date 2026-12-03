@@ -1,9 +1,9 @@
-# PropSense
+# TurbineCheck
 
-> **Simulated data only.** PropSense works on a simulated benchmark dataset.
+> **Simulated data only.** TurbineCheck works on a simulated benchmark dataset.
 > No result here is measured on, or validated against, a real vessel.
 
-PropSense computes simple condition indicators from simulated naval
+TurbineCheck computes simple condition indicators from simulated naval
 propulsion-plant (CODLAG gas turbine) measurements and predicts the compressor
 and turbine decay coefficients (kMc, kMt) from them. It is a small, reproducible
 benchmark study of an open method, not a product.
@@ -44,7 +44,7 @@ Machine Learning Repository:
 Unzip it and place `data.txt` at `data/data.txt` (ignored by git), or point to it:
 
 ```bash
-export PROPSENSE_DATA=/path/to/data.txt
+export TURBINECHECK_DATA=/path/to/data.txt
 ```
 
 ## Install and run
@@ -54,7 +54,7 @@ Python 3.11 or later.
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[test]"
-pytest                             # the real-data test runs only if PROPSENSE_DATA is set
+pytest                             # the real-data test runs only if TURBINECHECK_DATA is set
 python scripts/run_all.py --data data/data.txt
 ```
 
@@ -64,14 +64,14 @@ so repeated runs give identical results.
 
 ## Layout
 ```
-src/propsense/   data.py (loader), split.py, features.py, models.py
+src/turbinecheck/   data.py (loader), split.py, features.py, models.py
 scripts/         run_all.py
 tests/           pytest tests (synthetic data, plus one real-data check)
 docs/            method.md
 ```
 
 ## Citation
-If you use PropSense, please cite it using [CITATION.cff](CITATION.cff).
+If you use TurbineCheck, please cite it using [CITATION.cff](CITATION.cff).
 Please also cite the dataset authors, as the dataset README asks:
 
 A. Coraddu, L. Oneto, A. Ghio, S. Savio, D. Anguita, M. Figari, *Machine
@@ -80,5 +80,5 @@ Propulsion Plants*, Journal of Engineering for the Maritime Environment, 2014,
 DOI: 10.1177/1475090214540874.
 
 ## Licence
-The PropSense code is released under the [MIT License](LICENSE). The dataset is
+The TurbineCheck code is released under the [MIT License](LICENSE). The dataset is
 not part of this repository and is covered by its own terms on the UCI page.

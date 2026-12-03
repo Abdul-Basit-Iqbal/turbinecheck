@@ -2,7 +2,7 @@
 
 The file (``data.txt``) is not distributed with this package. Download it from
 https://archive.ics.uci.edu/dataset/316 (DOI 10.24432/C5K31K) and pass its path
-to :func:`load_dataset`, or set the ``PROPSENSE_DATA`` environment variable.
+to :func:`load_dataset`, or set the ``TURBINECHECK_DATA`` environment variable.
 """
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ KMC_GRID = np.round(np.arange(950, 1001) / 1000, 3)   # 0.950 .. 1.000, 51 value
 KMT_GRID = np.round(np.arange(975, 1001) / 1000, 3)   # 0.975 .. 1.000, 26 values
 SPEED_GRID = np.arange(3, 28, 3)                      # 3 .. 27 knots, 9 values
 
-ENV_VAR = "PROPSENSE_DATA"
+ENV_VAR = "TURBINECHECK_DATA"
 
 
 class DatasetError(ValueError):
@@ -61,12 +61,12 @@ class DatasetError(ValueError):
 
 
 def resolve_path(path: str | os.PathLike | None = None) -> Path:
-    """Return the data file path from the argument or ``$PROPSENSE_DATA``."""
+    """Return the data file path from the argument or ``$TURBINECHECK_DATA``."""
     if path is None:
         path = os.environ.get(ENV_VAR)
     if path is None:
         raise FileNotFoundError(
-            "No data path given. Pass a path or set PROPSENSE_DATA to the "
+            "No data path given. Pass a path or set TURBINECHECK_DATA to the "
             "location of the UCI data.txt file (see README)."
         )
     p = Path(path).expanduser()

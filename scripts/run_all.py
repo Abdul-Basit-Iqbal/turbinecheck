@@ -1,4 +1,4 @@
-"""Regenerate every PropSense v0.1.0 result from data.txt.
+"""Regenerate every TurbineCheck v0.1.0 result from data.txt.
 
     python scripts/run_all.py --data data/data.txt
 
@@ -24,11 +24,11 @@ import pandas as pd
 import sklearn
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score, roc_auc_score
 
-import propsense
-from propsense.data import TARGETS, load_dataset, validate
-from propsense.features import add_indicators, feature_columns, select_channels
-from propsense.models import ZScoreBaseline, fit_ridge, pair_groups
-from propsense.split import check_no_overlap, lattice_split, random_split
+import turbinecheck
+from turbinecheck.data import TARGETS, load_dataset, validate
+from turbinecheck.features import add_indicators, feature_columns, select_channels
+from turbinecheck.models import ZScoreBaseline, fit_ridge, pair_groups
+from turbinecheck.split import check_no_overlap, lattice_split, random_split
 
 SEED = 0
 N_BOOT = 1000
@@ -103,7 +103,7 @@ def fmt(x: float, key) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=os.environ.get("PROPSENSE_DATA", "data/data.txt"))
+    ap.add_argument("--data", default=os.environ.get("TURBINECHECK_DATA", "data/data.txt"))
     ap.add_argument("--out", default="outputs")
     args = ap.parse_args()
     set_seeds()
@@ -134,7 +134,7 @@ def main() -> None:
     table = pd.DataFrame(rows)
     table.to_csv(out / "metrics.csv", index=False)
 
-    md = ["# PropSense metrics (simulated data)", "",
+    md = ["# TurbineCheck metrics (simulated data)", "",
           "Simulated UCI CODLAG benchmark only. Not vessel results.", "",
           f"Test set: fixed lattice of {split_info['test_pairs']} held-out decay pairs "
           f"({split_info['test_rows']} rows); train: {split_info['train_pairs']} pairs. "
@@ -195,11 +195,11 @@ def main() -> None:
         ax.set_ylabel(f"predicted {t}")
         ax.set_title(f"{t}: MAE {point[('Ridge', t, 'MAE')]:.5f}, R² {point[('Ridge', t, 'R2')]:.3f}")
         ax.legend(fontsize=8)
-    fig.suptitle("PropSense ridge model on held-out decay pairs (simulated UCI CODLAG data)")
+    fig.suptitle("TurbineCheck ridge model on held-out decay pairs (simulated UCI CODLAG data)")
     fig.tight_layout()
     fig.savefig(out / "pred_vs_true.png", dpi=150)
 
-    info = {"propsense": propsense.__version__, "python": platform.python_version(),
+    info = {"turbinecheck": turbinecheck.__version__, "python": platform.python_version(),
             "numpy": np.__version__, "pandas": pd.__version__, "sklearn": sklearn.__version__,
             "seed": SEED, "dataset": summary, "split": split_info, "ridge_alpha": r["alpha"],
             "dropped_channels": r["dropped"]}

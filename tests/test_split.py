@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from propsense.data import KMC_GRID, KMT_GRID, load_dataset
-from propsense.split import (
+from turbinecheck.data import KMC_GRID, KMT_GRID, load_dataset
+from turbinecheck.split import (
     check_no_overlap, lattice_split, lattice_test_pairs, random_split,
 )
 

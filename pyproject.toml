@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "propsense"
+name = "turbinecheck"
 version = "0.1.0"
 description = "Condition indicators and decay-coefficient regression on the simulated UCI naval propulsion (CODLAG) benchmark."
 readme = "README.md"

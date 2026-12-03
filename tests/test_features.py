@@ -2,10 +2,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from propsense.data import load_dataset
-from propsense.features import add_indicators, indicators_for_series, select_channels
-from propsense.models import ZScoreBaseline, fit_ridge, pair_groups
-from propsense.split import lattice_split
+from turbinecheck.data import load_dataset
+from turbinecheck.features import add_indicators, indicators_for_series, select_channels
+from turbinecheck.models import ZScoreBaseline, fit_ridge, pair_groups
+from turbinecheck.split import lattice_split
 
 V = np.arange(3.0, 28.0, 3.0)  # 9 speeds
 

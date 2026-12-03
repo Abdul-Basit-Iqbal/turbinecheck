@@ -1,6 +1,6 @@
-# PropSense method note (v0.1.0)
+# TurbineCheck method note (v0.1.0)
 
-**All data is simulated.** PropSense uses the UCI "Condition Based Maintenance of
+**All data is simulated.** TurbineCheck uses the UCI "Condition Based Maintenance of
 Naval Propulsion Plants" dataset (DOI 10.24432/C5K31K), produced by a numerical
 simulator of a frigate's CODLAG gas-turbine plant. No result here comes from,
 or has been validated on, a real vessel.

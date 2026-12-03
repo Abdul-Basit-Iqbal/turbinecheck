@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from propsense.data import COLUMNS, KMC_GRID, KMT_GRID, SPEED_GRID
+from turbinecheck.data import COLUMNS, KMC_GRID, KMT_GRID, SPEED_GRID
 
 
 def make_synthetic(seed: int = 0) -> pd.DataFrame:
@@ -35,7 +35,7 @@ def synthetic_file(tmp_path_factory):
 
 @pytest.fixture(scope="session")
 def real_file():
-    p = os.environ.get("PROPSENSE_DATA")
+    p = os.environ.get("TURBINECHECK_DATA")
     if not p or not os.path.isfile(p):
-        pytest.skip("PROPSENSE_DATA not set; real-data checks skipped")
+        pytest.skip("TURBINECHECK_DATA not set; real-data checks skipped")
     return p

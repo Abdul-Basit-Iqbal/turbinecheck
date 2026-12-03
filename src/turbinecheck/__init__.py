@@ -1,4 +1,4 @@
-"""PropSense: condition indicators and decay-coefficient regression on the
+"""TurbineCheck: condition indicators and decay-coefficient regression on the
 simulated UCI "Condition Based Maintenance of Naval Propulsion Plants" data.
 
 All data used by this package is simulated. Nothing here is measured on,

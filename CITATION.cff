@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use PropSense, please cite it as below. Please also cite the dataset authors (see references)."
-title: "PropSense"
+message: "If you use TurbineCheck, please cite it as below. Please also cite the dataset authors (see references)."
+title: "TurbineCheck"
 type: software
 authors:
   - family-names: Iqbal

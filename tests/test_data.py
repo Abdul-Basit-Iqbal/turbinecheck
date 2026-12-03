@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from propsense.data import COLUMNS, DatasetError, load_dataset, validate
+from turbinecheck.data import COLUMNS, DatasetError, load_dataset, validate
 
 
 def test_loader_shape_and_names(synthetic_file):
@@ -33,8 +33,8 @@ def test_off_grid_decay_rejected(synthetic_file):
 
 
 def test_missing_path_message(monkeypatch):
-    monkeypatch.delenv("PROPSENSE_DATA", raising=False)
-    with pytest.raises(FileNotFoundError, match="PROPSENSE_DATA"):
+    monkeypatch.delenv("TURBINECHECK_DATA", raising=False)
+    with pytest.raises(FileNotFoundError, match="TURBINECHECK_DATA"):
         load_dataset()
 
 
