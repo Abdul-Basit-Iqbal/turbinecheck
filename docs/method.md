@@ -21,14 +21,18 @@ Checked on the real file (2026-12-03):
 
 ## Split
 Each (kMc, kMt) pair is one decay state and goes wholly to train or test.
-Default held-out set: a fixed diagonal lattice, pair (i, j) held out when
+Held-out set (approved 2026-12-03): a fixed diagonal lattice, pair (i, j) held out when
 (i + 2j) mod 5 = 0 (266 of 1,326 pairs, about 20%). Every kMc and kMt value
 appears in both sets, and no two held-out pairs are adjacent. This tests
 interpolation between seen decay values, not extrapolation beyond the grid.
 Seeded random pair splits are available for repeated-seed uncertainty.
 
 ## Indicators
-To be confirmed (see open decisions).
+Decided 2026-12-03: for each measured channel, a 3-point rolling mean,
+rolling standard deviation and linear trend (slope against ship speed),
+computed over the 9 rows of each decay pair sorted by speed. This is a
+window over operating points, not a physical time window; it is a
+simplification.
 
 ## Limitations
 - Simulated data only; no claim about operational vessels.
