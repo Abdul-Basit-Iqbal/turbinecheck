@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,7 +9,8 @@ description = "Condition indicators and decay-coefficient regression on the simu
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Abdul Basit Iqbal" }]
-# Licence intentionally not set yet: open decision (kickoff brief section 10).
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "numpy==2.5.5",
     "pandas==3.1.2",

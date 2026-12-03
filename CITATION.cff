@@ -8,7 +8,7 @@ authors:
 version: 0.1.0
 date-released: 2026-12-03
 # doi: to be added after the Zenodo release
-# license: to be decided
+license: MIT
 references:
   - type: article
     title: "Machine Learning Approaches for Improving Condition-Based Maintenance of Naval Propulsion Plants"

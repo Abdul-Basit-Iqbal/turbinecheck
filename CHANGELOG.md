@@ -2,7 +2,7 @@
 
 ## [0.1.0] - 2026-12-03
 
-First release. Simulated benchmark data only.
+First release, under the MIT License. Simulated benchmark data only.
 
 ### Added
 - Project skeleton (pyproject with pinned dependencies, `src/propsense`, tests).

@@ -80,4 +80,5 @@ Propulsion Plants*, Journal of Engineering for the Maritime Environment, 2014,
 DOI: 10.1177/1475090214540874.
 
 ## Licence
-To be added before release.
+The PropSense code is released under the [MIT License](LICENSE). The dataset is
+not part of this repository and is covered by its own terms on the UCI page.
